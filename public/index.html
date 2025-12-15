@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nest Arena - Jeu de Duels</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Nest Arena</h1>
+
+        <!-- Section Authentification -->
+        <div id="authSection" class="card">
+            <h2>Bienvenue sur Nest Arena</h2>
+            <p style="text-align: center; margin-bottom: 20px; color: #666;">
+                Créez un compte ou connectez-vous pour commencer à jouer
+            </p>
+            
+            <!-- Onglets -->
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('signup')"> Inscription</button>
+                <button class="tab" onclick="switchTab('login')">Connexion</button>
+            </div>
+
+            <!-- Formulaire d'inscription (par défaut) -->
+            <div id="signupTab" class="tab-content active">
+                <div class="single-form">
+                    <div class="form-group">
+                        <label for="signupUsername">Nom d'utilisateur</label>
+                        <input type="text" id="signupUsername" placeholder="Ex: Warrior123" value="">
+                        <small class="input-hint">Minimum 3 caractères</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Mot de passe</label>
+                        <input type="password" id="signupPassword" placeholder="Minimum 6 caractères" value="">
+                        <small class="input-hint">Minimum 6 caractères</small>
+                    </div>
+                    <button onclick="signup()">S'inscrire et jouer</button>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <small style="color: #666;">Déjà inscrit ? <a href="#" onclick="switchTab('login'); return false;" style="color: #667eea;">Se connecter</a></small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire de connexion -->
+            <div id="loginTab" class="tab-content">
+                <div class="single-form">
+                    <div class="form-group">
+                        <label for="loginUsername">Nom d'utilisateur</label>
+                        <input type="text" id="loginUsername" placeholder="Votre nom d'utilisateur" value="">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Mot de passe</label>
+                        <input type="password" id="loginPassword" placeholder="Votre mot de passe" value="">
+                    </div>
+                    <button onclick="login()">Se connecter</button>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <small style="color: #666;">Nouveau joueur ? <a href="#" onclick="switchTab('signup'); return false;" style="color: #667eea;">Créer un compte</a></small>
+                    </div>
+                </div>
+            </div>
+
+            <div id="authMessage"></div>
+        </div>
+
+        <!-- Section Jeu -->
+        <div id="gameSection" class="game-section">
+            <!-- Info utilisateur -->
+            <div class="card">
+                <div class="user-info">
+                    <div>
+                        <h2><span id="username"></span></h2>
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <div class="stat-value" id="wins">0</div>
+                            <div class="stat-label">Victoires</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="losses">0</div>
+                            <div class="stat-label">Défaites</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="score">0</div>
+                            <div class="stat-label">Score</div>
+                        </div>
+                    </div>
+                    <button onclick="logout()">Déconnexion</button>
+                </div>
+            </div>
+
+            <!-- Défier un joueur -->
+            <div class="card">
+                <h2>Défier un joueur</h2>
+                <p style="margin-bottom: 15px; color: #666;">Choisissez un adversaire parmi les joueurs connectés pour lancer un duel !</p>
+                <div class="player-list" id="playerList"></div>
+            </div>
+
+            <!-- Duels en attente -->
+            <div class="card" id="pendingSection">
+                <h2>Vos duels actifs</h2>
+                <p style="margin-bottom: 15px; color: #666;">Jouez vos actions dans les duels en cours</p>
+                <div id="pendingDuels"></div>
+            </div>
+
+            <!-- Historique -->
+            <div class="card">
+                <h2>Historique des duels</h2>
+                <div class="history" id="history"></div>
+            </div>
+
+            <!-- Classement -->
+            <div class="card">
+                <h2>🏆 Classement</h2>
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>Rang</th>
+                            <th>Joueur</th>
+                            <th>Score</th>
+                            <th>V/D</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
